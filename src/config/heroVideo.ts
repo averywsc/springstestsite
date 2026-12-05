@@ -13,6 +13,8 @@
  * the rest of the hero layout unchanged.
  */
 
+import { assetUrl } from './media';
+
 export interface HeroVideoConfig {
   src: string;
   mimeType: 'video/mp4' | 'video/webm';
@@ -25,7 +27,7 @@ export interface HeroVideoConfig {
 }
 
 export const HERO_VIDEO_CONFIG: HeroVideoConfig = {
-  src: '/assets/videos/wsc-drone-hero.webm',
+  src: assetUrl('assets/videos/wsc-drone-hero.webm'),
   mimeType: 'video/webm',
   posterSrc: 'https://westernsprings.school.nz/wp-content/uploads/2020/04/campus-1.jpg',
   isPlaceholder: true,

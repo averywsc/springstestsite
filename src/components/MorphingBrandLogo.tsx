@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { WSC_MEDIA } from '../config/media';
 import { EASE_SMOOTH } from './Motion';
 
 interface MorphingBrandLogoProps {
@@ -89,7 +90,7 @@ export function MorphingBrandLogo({ anchorRef, forceDocked = false }: MorphingBr
       >
         {/* Nice small authentic WSC tuna wave crest perched cleanly above the single-line title */}
         <img
-          src="/assets/wsc-crest-hero.png"
+          src={WSC_MEDIA.crestHero}
           alt=""
           aria-hidden="true"
           className="h-7 sm:h-9 md:h-10 w-auto object-contain mb-3 drop-shadow-[0_3px_14px_rgba(0,0,0,0.4)]"

@@ -3,11 +3,15 @@
  * All URLs verified directly from westernsprings.school.nz/wp-content/uploads/.
  */
 
+export const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const WSC_MEDIA = {
-  logo: '/assets/wsc-logo.png',
-  logoWscStacked: '/assets/logo-wsc-gateway.png',
-  logoWaiorea: '/assets/logo-waiorea-gateway.png',
-  gatewayHongiBg: '/assets/gateway-hongi.jpg',
+  logo: assetUrl('assets/wsc-logo.png'),
+  crestHero: assetUrl('assets/wsc-crest-hero.png'),
+  logoWscStacked: assetUrl('assets/logo-wsc-gateway.png'),
+  logoWaiorea: assetUrl('assets/logo-waiorea-gateway.png'),
+  gatewayHongiBg: assetUrl('assets/gateway-hongi.jpg'),
   gatewayHome: 'https://westernsprings.school.nz/wp-content/uploads/2017/11/home.jpg',
   favicon: 'https://westernsprings.school.nz/wp-content/uploads/2022/03/cropped-wsc-192x192.png',
 

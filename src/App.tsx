@@ -54,7 +54,7 @@ function NotFoundPage() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Iconic Full-Screen Hongi Starting Gateway at Root `/` */}
