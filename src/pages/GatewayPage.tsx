@@ -168,6 +168,9 @@ export function GatewayPage() {
         <p className="text-xs font-medium text-[#F4F5F0]/75">
           100 Motions Road, Western Springs, Auckland
         </p>
+        <p className="mt-1.5 sm:mt-0 sm:absolute sm:right-6 sm:bottom-6 text-[11px] text-[#D4E3D8]/65">
+          Test site built by Avery Beuth :)
+        </p>
       </footer>
     </motion.div>
   );

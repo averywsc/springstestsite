@@ -141,6 +141,12 @@ export function Footer() {
             </Link>
           </div>
         </div>
+
+        <div className="mt-6 flex justify-end">
+          <p className="text-[11px] text-[#D4E3D8]/50">
+            Test site built by Avery Beuth :)
+          </p>
+        </div>
       </div>
     </footer>
   );
