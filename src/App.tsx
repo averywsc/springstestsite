@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, Link } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { InitialLoader } from './components/InitialLoader';
 import { GatewayPage } from './pages/GatewayPage';
 import { HomePage } from './pages/HomePage';
 
@@ -52,9 +53,13 @@ function NotFoundPage() {
   );
 }
 
+const routerBasename =
+  import.meta.env.BASE_URL === '/' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export default function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={routerBasename}>
+      <InitialLoader />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Iconic Full-Screen Hongi Starting Gateway at Root `/` */}
