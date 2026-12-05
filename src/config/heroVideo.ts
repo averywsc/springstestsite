@@ -27,9 +27,9 @@ export interface HeroVideoConfig {
 }
 
 export const HERO_VIDEO_CONFIG: HeroVideoConfig = {
-  src: assetUrl('assets/videos/wsc-drone-hero.webm'),
-  mimeType: 'video/webm',
-  posterSrc: 'https://westernsprings.school.nz/wp-content/uploads/2020/04/campus-1.jpg',
+  src: assetUrl('assets/videos/wsc-drone-hero.mp4'),
+  mimeType: 'video/mp4',
+  posterSrc: assetUrl('assets/videos/wsc-drone-poster.jpg'),
   isPlaceholder: true,
   showWatermark: false,
   watermarkText: '',

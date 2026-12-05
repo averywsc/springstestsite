@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { WSC_MEDIA } from '../config/media';
+import { HERO_VIDEO_CONFIG } from '../config/heroVideo';
 import { EASE_SMOOTH } from './Motion';
 
 const CRITICAL_IMAGES = [
@@ -9,6 +10,7 @@ const CRITICAL_IMAGES = [
   WSC_MEDIA.logoWaiorea,
   WSC_MEDIA.logo,
   WSC_MEDIA.crestHero,
+  HERO_VIDEO_CONFIG.posterSrc,
 ];
 
 function preloadImage(src: string): Promise<void> {

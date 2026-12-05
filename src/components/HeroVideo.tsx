@@ -5,19 +5,14 @@ import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
 import { HERO_VIDEO_CONFIG } from '../config/heroVideo';
 import { EASE_SMOOTH } from './Motion';
 
-// Clean text-free lush aerial forest segment of the temporary placeholder video (skips opening title card)
-const PLACEHOLDER_START_SEC = 14;
-const PLACEHOLDER_END_SEC = 94;
-
 /**
  * Decoupled Cinematic Aerial Drone Video Hero.
- * Automatically seeks past any opening text card on placeholder footage and loops cleanly
- * over lush green aerial forest canopy. Driven strictly by src/config/heroVideo.ts.
+ * Uses a faststart MP4 trimmed cleanly from 0:00 with a frame-exact poster
+ * so aerial footage appears and plays instantly on mount.
  */
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [videoReady, setVideoReady] = useState(!HERO_VIDEO_CONFIG.isPlaceholder);
   const { scrollY } = useScroll();
 
   const smoothScroll = useSpring(scrollY, {
@@ -35,43 +30,23 @@ export function HeroVideo() {
     if (!el) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const handleLoadedMetadata = () => {
-      if (HERO_VIDEO_CONFIG.isPlaceholder && el.duration > PLACEHOLDER_START_SEC + 5) {
-        el.currentTime = PLACEHOLDER_START_SEC;
-      } else {
-        setVideoReady(true);
-      }
-      if (!prefersReduced) {
-        el.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-      } else {
-        el.pause();
-        setIsPlaying(false);
-      }
-    };
-
-    const handleSeeked = () => {
-      setVideoReady(true);
-    };
-
-    const handleTimeUpdate = () => {
-      if (HERO_VIDEO_CONFIG.isPlaceholder && el.currentTime >= PLACEHOLDER_END_SEC) {
-        el.currentTime = PLACEHOLDER_START_SEC;
-      }
-    };
-
-    el.addEventListener('loadedmetadata', handleLoadedMetadata);
-    el.addEventListener('seeked', handleSeeked);
-    el.addEventListener('timeupdate', handleTimeUpdate);
-
-    if (el.readyState >= 1) {
-      handleLoadedMetadata();
+    if (prefersReduced) {
+      el.pause();
+      setIsPlaying(false);
+      return;
     }
 
+    el.muted = true;
+    const tryPlay = () => {
+      el.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    };
+
+    tryPlay();
+    el.addEventListener('canplay', tryPlay, { once: true });
     return () => {
-      el.removeEventListener('loadedmetadata', handleLoadedMetadata);
-      el.removeEventListener('seeked', handleSeeked);
-      el.removeEventListener('timeupdate', handleTimeUpdate);
+      el.removeEventListener('canplay', tryPlay);
     };
   }, []);
 
@@ -94,25 +69,23 @@ export function HeroVideo() {
       <h1 className="sr-only">Western Springs College, Whaia te Mātauranga</h1>
 
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
-        {/* Full-bleed lush green aerial forest footage (fades in smoothly once past intro card) */}
+        {/* Full-bleed lush green aerial forest footage (frame-exact poster + instant faststart playback) */}
         <motion.div
           style={{ scale: videoScale, y: videoY }}
           className="absolute inset-0 will-change-transform bg-[#0B291C]"
         >
           <video
             ref={videoRef}
-            className={`h-full w-full object-cover object-center transition-opacity duration-500 ${
-              videoReady ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="h-full w-full object-cover object-center"
+            src={HERO_VIDEO_CONFIG.src}
+            poster={HERO_VIDEO_CONFIG.posterSrc}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
             aria-hidden="true"
-          >
-            <source src={HERO_VIDEO_CONFIG.src} type={HERO_VIDEO_CONFIG.mimeType} />
-          </video>
+          />
         </motion.div>
 
         {/* Clean dark emerald vignette for crisp typography */}

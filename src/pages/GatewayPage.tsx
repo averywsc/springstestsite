@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { WSC_MEDIA } from '../config/media';
+import { HERO_VIDEO_CONFIG } from '../config/heroVideo';
 import { EXTERNAL_SERVICES } from '../config/navigation';
 import { EASE_SMOOTH } from '../components/Motion';
 
@@ -151,6 +152,16 @@ export function GatewayPage() {
           </motion.div>
         </div>
       </main>
+
+      {/* Silently warm up the hero drone video in browser cache while user is on the gateway */}
+      <video
+        src={HERO_VIDEO_CONFIG.src}
+        preload="auto"
+        muted
+        playsInline
+        aria-hidden="true"
+        className="hidden"
+      />
 
       {/* Quiet Minimal Footer */}
       <footer className="relative z-20 pb-6 px-6 text-center">
