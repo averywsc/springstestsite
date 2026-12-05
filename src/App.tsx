@@ -2,6 +2,8 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, Link } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { InitialLoader } from './components/InitialLoader';
+import { ConceptWatermark } from './components/ConceptWatermark';
+import { ScrollIndicator } from './components/ScrollIndicator';
 import { GatewayPage } from './pages/GatewayPage';
 import { HomePage } from './pages/HomePage';
 
@@ -60,6 +62,8 @@ export default function App() {
   return (
     <BrowserRouter basename={routerBasename}>
       <InitialLoader />
+      <ConceptWatermark />
+      <ScrollIndicator />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Iconic Full-Screen Hongi Starting Gateway at Root `/` */}

@@ -91,9 +91,9 @@ export function Header({ onOpenSearch }: HeaderProps) {
             : 'bg-[#F1F3EE]/92 backdrop-blur-xl shadow-[0_1px_0_rgba(11,38,26,0.06),0_8px_28px_-14px_rgba(11,38,26,0.08)]'
         }`}
       >
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 h-[74px] flex items-center justify-between gap-6">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 h-[64px] sm:h-[74px] flex items-center justify-between gap-4 sm:gap-6">
           {/* Top-left corner official WSC logo: hidden on /home at scroll=0, smoothly merges in as centred title glides up */}
-          <div ref={logoAnchorRef} className="shrink-0 w-[108px] h-[38px] flex items-center">
+          <div ref={logoAnchorRef} className="shrink-0 w-[96px] sm:w-[108px] h-[34px] sm:h-[38px] flex items-center">
             <motion.div
               style={
                 isHomePage && !isMenuActive
@@ -199,13 +199,15 @@ export function Header({ onOpenSearch }: HeaderProps) {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className={`lg:hidden inline-flex items-center justify-center p-2 rounded-lg transition-colors cursor-pointer ${
-                isTransparent ? 'bg-white/15 text-white' : 'bg-[#F6F6F4] text-[#111312]'
+              className={`lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-full transition-colors duration-700 ease-out cursor-pointer ${
+                isTransparent
+                  ? 'bg-white/14 hover:bg-white/24 backdrop-blur-md text-[#E3ECE6]'
+                  : 'bg-[#E6EDE8] hover:bg-[#DCE7DF] text-[#141D18]'
               }`}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
           </div>
         </div>
@@ -374,21 +376,29 @@ export function Header({ onOpenSearch }: HeaderProps) {
                   );
                 })}
 
-                <div className="pt-4 grid grid-cols-2 gap-3">
-                  <a
-                    href={EXTERNAL_SERVICES.parentStudentPortal}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-center py-3 px-4 rounded-lg bg-[#0B1F17] text-white text-xs font-semibold"
-                  >
-                    School Portal
-                  </a>
+                <div className="pt-4 space-y-2.5">
                   <Link
-                    to="/"
-                    className="text-center py-3 px-4 rounded-lg bg-[#F6F6F4] text-[#111312] text-xs font-semibold"
+                    to="/enrolment"
+                    className="block text-center py-3 px-4 rounded-full bg-[#0A6E3B] text-[#F9FAF7] text-xs font-semibold"
                   >
-                    Choose Path
+                    Enrol at Springs
                   </Link>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <a
+                      href={EXTERNAL_SERVICES.parentStudentPortal}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-center py-2.5 px-4 rounded-full bg-[#0B261A] text-[#F4F5F0] text-xs font-semibold"
+                    >
+                      School Portal
+                    </a>
+                    <Link
+                      to="/"
+                      className="text-center py-2.5 px-4 rounded-full bg-[#E6EDE8] text-[#0B261A] text-xs font-semibold"
+                    >
+                      Choose Path
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>

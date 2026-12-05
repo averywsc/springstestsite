@@ -49,7 +49,7 @@ export function MorphingBrandLogo({ anchorRef, forceDocked = false }: MorphingBr
         startY: vh * 0.43,
         endX,
         endY,
-        endScale: 0.24,
+        endScale: vw < 640 ? 0.34 : 0.24,
       });
     };
 
@@ -97,14 +97,14 @@ export function MorphingBrandLogo({ anchorRef, forceDocked = false }: MorphingBr
         />
 
         {/* Single crisp line in the bold geometric logo font — softly toned down with subtle botanical green tint */}
-        <span className="font-display font-extrabold uppercase whitespace-nowrap text-[clamp(1.4rem,4.5vw,4rem)] leading-none tracking-[0.04em] text-[#D4E3D8] drop-shadow-[0_4px_26px_rgba(0,0,0,0.48)]">
+        <span className="font-display font-extrabold uppercase whitespace-nowrap text-[clamp(1.05rem,4.3vw,4rem)] leading-none tracking-[0.035em] sm:tracking-[0.04em] text-[#D4E3D8] drop-shadow-[0_4px_26px_rgba(0,0,0,0.48)]">
           WESTERN SPRINGS COLLEGE
         </span>
 
         {/* Official school motto underneath with subtle warm kōwhai yellow glow */}
         <motion.span
           style={{ opacity: mottoOpacity }}
-          className="mt-3 font-display font-semibold uppercase text-[clamp(0.75rem,1.25vw,1.02rem)] tracking-[0.26em] text-[#E4C869] drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]"
+          className="mt-2.5 sm:mt-3 font-display font-semibold uppercase text-[clamp(0.66rem,1.25vw,1.02rem)] tracking-[0.22em] sm:tracking-[0.26em] text-[#E4C869] drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]"
         >
           WHAIA TE MĀTAURANGA
         </motion.span>

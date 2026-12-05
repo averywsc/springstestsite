@@ -64,11 +64,11 @@ export function HeroVideo() {
   return (
     <section
       aria-label="Western Springs College Campus Aerial Hero"
-      className="relative w-full h-[120vh] min-h-[760px] bg-[#0B291C] text-white"
+      className="relative w-full h-[114dvh] min-h-[620px] sm:h-[120vh] sm:min-h-[760px] bg-[#0B291C] text-white"
     >
       <h1 className="sr-only">Western Springs College, Whaia te Mātauranga</h1>
 
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between">
         {/* Full-bleed lush green aerial forest footage (frame-exact poster + instant faststart playback) */}
         <motion.div
           style={{ scale: videoScale, y: videoY }}
@@ -98,7 +98,7 @@ export function HeroVideo() {
         />
 
         {/* Top Spacer clearing transparent floating navbar */}
-        <div className="h-[74px] shrink-0" />
+        <div className="h-[64px] sm:h-[74px] shrink-0" />
 
         {/* Open Middle Stage where MorphingBrandLogo sits cleanly centered */}
         <div className="flex-1" aria-hidden="true" />
@@ -106,14 +106,14 @@ export function HeroVideo() {
         {/* Minimal Bottom Bar */}
         <motion.div
           style={{ opacity: chromeOpacity }}
-          className="relative z-30 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 pb-10 sm:pb-12"
+          className="relative z-30 mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-12 pb-7 sm:pb-12"
         >
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3.5 sm:gap-4 text-center sm:text-left">
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.75, delay: 0.2, ease: EASE_SMOOTH }}
-              className="text-xs sm:text-sm font-medium text-white/85"
+              className="text-[11.5px] sm:text-sm font-medium text-[#D4E3D8]/90"
             >
               Ngā Puna o Waiōrea, 100 Motions Road, Auckland
             </motion.p>
@@ -122,18 +122,18 @@ export function HeroVideo() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.75, delay: 0.28, ease: EASE_SMOOTH }}
-              className="flex flex-wrap items-center gap-2.5"
+              className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-2.5"
             >
               <Link
                 to="/enrolment"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#0A6E3B] hover:bg-[#0D8547] text-[#F9FAF7] px-6 py-2.5 text-sm font-semibold shadow-lg transition-colors"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#0A6E3B] hover:bg-[#0D8547] text-[#F9FAF7] px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold shadow-lg transition-colors"
               >
                 Enrolment
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/enrolment/prospectus"
-                className="inline-flex items-center rounded-full bg-white/14 hover:bg-white/24 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-[#F4F5F0] transition-colors"
+                className="inline-flex items-center rounded-full bg-white/14 hover:bg-white/24 backdrop-blur-md px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium text-[#F4F5F0] transition-colors"
               >
                 Prospectus
               </Link>

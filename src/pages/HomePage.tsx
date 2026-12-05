@@ -99,11 +99,11 @@ export function HomePage() {
       <HeroVideo />
 
       {/* 2. WELCOME TO SPRINGS */}
-      <section id="welcome-springs" className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+      <section id="welcome-springs" className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 py-14 sm:py-22 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 items-center">
           <Reveal className="lg:col-span-6">
             <SectionEyebrow>Nau Mai, Haere Mai</SectionEyebrow>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.95rem] font-bold leading-[1.08] text-[#0B261A]">
+            <h2 className="font-display text-[1.75rem] sm:text-4xl lg:text-[2.95rem] font-bold leading-[1.1] text-[#0B261A]">
               A school like no other, built as a{' '}
               <span className="text-[#0A6E3B]">waka hourua</span>
             </h2>
@@ -162,12 +162,12 @@ export function HomePage() {
       </section>
 
       {/* 3. CAMPUS, ARTS & SPORT SHOWCASE */}
-      <section className="bg-[#E6EDE8] py-24 lg:py-32">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <section className="bg-[#E6EDE8] py-14 sm:py-22 lg:py-32">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
             <div>
               <SectionEyebrow>Campus and Student Life</SectionEyebrow>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B261A]">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0B261A]">
                 Designed for learning, arts and belonging
               </h2>
             </div>
@@ -263,16 +263,16 @@ export function HomePage() {
       </section>
 
       {/* 4. CURRICULUM EXPLORER (YEARS 9 TO 13) */}
-      <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <section className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 py-14 sm:py-22 lg:py-32">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
           <div>
             <SectionEyebrow>Curriculum</SectionEyebrow>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B261A]">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0B261A]">
               177 courses across Years 9 to 13
             </h2>
           </div>
 
-          <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#E6EDE8] p-1.5 self-start">
+          <div className="flex items-center gap-1 rounded-full bg-[#E6EDE8] p-1.5 self-start max-w-full overflow-x-auto">
             {CURRICULUM_YEARS.map((yr) => {
               const isActive = yr.id === activeYearId;
               return (
@@ -280,7 +280,7 @@ export function HomePage() {
                   key={yr.id}
                   type="button"
                   onClick={() => setActiveYearId(yr.id)}
-                  className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`relative shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     isActive ? 'text-[#F9FAF7]' : 'text-[#4D5B53] hover:text-[#0B261A]'
                   }`}
                 >
@@ -348,13 +348,13 @@ export function HomePage() {
       </section>
 
       {/* 5. LATEST NEWS, DATES & QUICK ACCESS */}
-      <section className="bg-[#E6EDE8] py-24 lg:py-32">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 space-y-14">
+      <section className="bg-[#E6EDE8] py-14 sm:py-22 lg:py-32">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-14">
           <div>
-            <Reveal className="flex items-end justify-between gap-4 mb-10">
+            <Reveal className="flex items-end justify-between gap-4 mb-7 sm:mb-10">
               <div>
                 <SectionEyebrow>Springs Journal</SectionEyebrow>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B261A]">
+                <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0B261A]">
                   Latest News
                 </h2>
               </div>
