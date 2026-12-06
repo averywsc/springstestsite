@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BookMarked, BookOpen, Headphones, Lightbulb, Sparkles } from 'lucide-react';
+import { BookOpen, Headphones } from 'lucide-react';
 import { StudentHubShell } from '../../components/StudentHubShell';
 import { WhatsOnTodayCard } from '../../components/WhatsOnTodayCard';
 import { STUDENT_LINKS } from '../../data/studentPortal';
@@ -13,44 +13,40 @@ export function StudentLibraryPage() {
 
   return (
     <StudentHubShell
-      eyebrow="Whare Pukapuka"
       title="Library & E-Books"
-      subtitle="Search the physical Western Springs College library catalogue, borrow Wheelers e-books and audiobooks, and access reading & study tools."
+      subtitle="Search the Western Springs College catalogue, borrow Wheelers e-books, and find reading tools."
+      heroImage={WSC_MEDIA.campusLibrary}
       actions={
         <Link
           to="/learning/library"
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/12 hover:bg-white/20 text-[#F4F5F0] px-4 py-2 text-xs font-semibold transition-colors"
+          className="rounded-full bg-[#F9FAF7]/15 hover:bg-[#F9FAF7]/25 backdrop-blur-md text-[#F4F5F0] px-4 py-2 text-xs font-medium transition-colors"
         >
           About the Library
-          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       }
     >
-      <div className="space-y-8">
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Primary Library Platforms */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
               href={STUDENT_LINKS.libraryCatalogue}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl bg-[#0B261A] text-[#F4F5F0] p-6 flex flex-col justify-between"
+              className="rounded-3xl bg-[#0B261A] hover:bg-[#0F3323] text-[#F4F5F0] p-6 sm:p-7 flex flex-col justify-between transition-colors"
             >
               <div>
-                <span className="h-11 w-11 rounded-xl bg-[#D9AC26]/20 text-[#EED06B] inline-flex items-center justify-center mb-4">
+                <span className="h-11 w-11 rounded-2xl bg-[#D9AC26]/20 text-[#EED06B] inline-flex items-center justify-center mb-4">
                   <BookOpen className="h-5 w-5" />
                 </span>
                 <h2 className="font-display text-xl font-bold text-[#F9FAF7]">
-                  School Library Catalogue
+                  Library Catalogue
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm text-[#D4E3D8]/85 leading-relaxed">
-                  Search books, graphic novels, study guides, and research databases on the WSCW
-                  Accessit dashboard.
+                  Search books, graphic novels, and study guides on the WSCW Accessit dashboard.
                 </p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#EED06B]">
-                Open Library Home Page
-                <ArrowUpRight className="h-4 w-4" />
+              <span className="mt-6 text-xs font-semibold text-[#EED06B]">
+                Open Accessit Library
               </span>
             </a>
 
@@ -58,88 +54,55 @@ export function StudentLibraryPage() {
               href={STUDENT_LINKS.eLibraryWheelers}
               target="_blank"
               rel="noopener noreferrer"
-              className="group surface-card p-6 flex flex-col justify-between hover:shadow-[0_0_0_1px_rgba(10,110,59,0.22),0_14px_32px_-14px_rgba(11,38,26,0.14)] transition-shadow duration-150"
+              className="group surface-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:bg-[#E6EDE8]/65 transition-colors"
             >
               <div>
-                <span className="h-11 w-11 rounded-xl bg-[#E6EDE8] text-[#0A6E3B] inline-flex items-center justify-center mb-4">
+                <span className="h-11 w-11 rounded-2xl bg-[#E6EDE8] text-[#0A6E3B] inline-flex items-center justify-center mb-4">
                   <Headphones className="h-5 w-5" />
                 </span>
                 <h2 className="font-display text-xl font-bold text-[#0B261A] group-hover:text-[#0A6E3B] transition-colors">
                   Wheelers E-Library
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm text-[#4D5B53] leading-relaxed">
-                  Borrow e-books and audiobooks 24/7 on your phone, tablet, or laptop with your
-                  school login.
+                  Borrow e-books and audiobooks anytime with your school login.
                 </p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A6E3B]">
-                Open E-Library
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
+              <span className="mt-6 text-xs font-semibold text-[#0A6E3B]">Open E-Library</span>
             </a>
+          </div>
 
-            {/* Library Photo + Study Tools */}
-            <div className="sm:col-span-2 surface-card overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-              <div className="sm:col-span-5 aspect-[16/10] sm:aspect-auto bg-[#0B261A]">
-                <img
-                  src={WSC_MEDIA.campusLibrary}
-                  alt="Western Springs College Library space"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="sm:col-span-7 p-5 flex flex-col justify-between">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A6E3B]">
-                    Reading &amp; Study Support
-                  </p>
-                  <h3 className="font-display text-base font-bold text-[#0B261A] mt-1">
-                    Extra tools for research and reading
-                  </h3>
-                </div>
-                <div className="mt-4 space-y-2">
-                  <a
-                    href={STUDENT_LINKS.readAndWriteHelp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl bg-[#F1F3EE] hover:bg-[#E6EDE8] px-3.5 py-2.5 text-xs font-semibold text-[#0B261A] transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Sparkles className="h-3.5 w-3.5 text-[#0A6E3B]" />
-                      Google Read&amp;Write Toolbar Guide
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#0A6E3B]" />
-                  </a>
-                  <a
-                    href={STUDENT_LINKS.digitalStudyTips}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl bg-[#F1F3EE] hover:bg-[#E6EDE8] px-3.5 py-2.5 text-xs font-semibold text-[#0B261A] transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Lightbulb className="h-3.5 w-3.5 text-[#0A6E3B]" />
-                      Digital Study Tips Site
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#0A6E3B]" />
-                  </a>
-                  <Link
-                    to="/learning/library"
-                    className="flex items-center justify-between rounded-xl bg-[#F1F3EE] hover:bg-[#E6EDE8] px-3.5 py-2.5 text-xs font-semibold text-[#0B261A] transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <BookMarked className="h-3.5 w-3.5 text-[#0A6E3B]" />
-                      Library Hours &amp; Information
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#0A6E3B]" />
-                  </Link>
-                </div>
-              </div>
+          <div className="surface-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="font-display text-sm font-bold text-[#0B261A]">Reading and study help</p>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={STUDENT_LINKS.readAndWriteHelp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#F1F3EE] hover:bg-[#E6EDE8] px-3.5 py-2 text-xs font-medium text-[#0B261A] transition-colors"
+              >
+                Google Read&amp;Write
+              </a>
+              <a
+                href={STUDENT_LINKS.digitalStudyTips}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#F1F3EE] hover:bg-[#E6EDE8] px-3.5 py-2 text-xs font-medium text-[#0B261A] transition-colors"
+              >
+                Digital Study Tips
+              </a>
+              <Link
+                to="/learning/library"
+                className="rounded-full bg-[#E6EDE8] hover:bg-[#DCE7DF] px-3.5 py-2 text-xs font-semibold text-[#0A6E3B] transition-colors"
+              >
+                Library Hours
+              </Link>
             </div>
           </div>
+        </div>
 
-          <div className="lg:col-span-5">
-            <WhatsOnTodayCard compact />
-          </div>
-        </section>
+        <div className="lg:col-span-5">
+          <WhatsOnTodayCard compact />
+        </div>
       </div>
     </StudentHubShell>
   );

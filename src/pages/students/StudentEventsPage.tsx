@@ -1,15 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  ArrowUpRight,
-  Calendar as CalendarIcon,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  MapPin,
-  Search,
-  X,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { StudentHubShell } from '../../components/StudentHubShell';
 import {
   EVENT_CATEGORIES,
@@ -21,26 +12,16 @@ import {
   SCHOOL_WIDE_EVENTS,
   type SchoolEvent,
 } from '../../data/studentPortal';
+import { WSC_MEDIA } from '../../config/media';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-const CATEGORY_COLORS: Record<SchoolEvent['category'], { pill: string; dot: string }> = {
-  'Exams & NCEA': { pill: 'bg-[#EFE9C8] text-[#6B5009]', dot: 'bg-[#D9AC26]' },
-  'Sport & Active': { pill: 'bg-[#DCEEE4] text-[#0A6E3B]', dot: 'bg-[#0A6E3B]' },
-  'Arts & Culture': { pill: 'bg-[#E8E2F4] text-[#4C3575]', dot: 'bg-[#6F52A8]' },
-  'School Life': { pill: 'bg-[#E6EDE8] text-[#0B261A]', dot: 'bg-[#1D5B42]' },
-  'Key Dates': { pill: 'bg-[#F4E3DC] text-[#8E351B]', dot: 'bg-[#B54B27]' },
-  General: { pill: 'bg-[#E6EDE8] text-[#4D5B53]', dot: 'bg-[#6A7870]' },
-};
-
 function getMonthGrid(year: number, monthIndex: number) {
   const firstDay = new Date(Date.UTC(year, monthIndex, 1));
-  // Convert Sunday=0..Saturday=6 into Monday=0..Sunday=6
   const startOffset = (firstDay.getUTCDay() + 6) % 7;
   const daysInMonth = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
   const cells: Array<{ iso: string; day: number; inMonth: boolean }> = [];
 
-  // Leading days from previous month
   const prevMonthDays = new Date(Date.UTC(year, monthIndex, 0)).getUTCDate();
   for (let i = startOffset - 1; i >= 0; i--) {
     const d = prevMonthDays - i;
@@ -48,13 +29,11 @@ function getMonthGrid(year: number, monthIndex: number) {
     cells.push({ iso: dt.toISOString().slice(0, 10), day: d, inMonth: false });
   }
 
-  // Current month days
   for (let d = 1; d <= daysInMonth; d++) {
     const dt = new Date(Date.UTC(year, monthIndex, d));
     cells.push({ iso: dt.toISOString().slice(0, 10), day: d, inMonth: true });
   }
 
-  // Trailing days to complete final week
   let nextDay = 1;
   while (cells.length % 7 !== 0) {
     const dt = new Date(Date.UTC(year, monthIndex + 1, nextDay));
@@ -78,12 +57,11 @@ export function StudentEventsPage() {
   const [viewMode, setViewMode] = useState<'modern' | 'google'>('modern');
 
   useEffect(() => {
-    document.title = 'School-Wide Events | WSCW Student Hub';
+    document.title = 'School Wide Events | WSCW Student Hub';
   }, []);
 
   const todayEvents = useMemo(() => getEventsOnDate(todayIso), [todayIso]);
   const selectedDayEvents = useMemo(() => getEventsOnDate(selectedDate), [selectedDate]);
-
   const monthCells = useMemo(() => getMonthGrid(viewYear, viewMonth), [viewYear, viewMonth]);
 
   const monthLabel = useMemo(() => {
@@ -112,17 +90,13 @@ export function StudentEventsPage() {
   const filteredAgenda = useMemo(() => {
     const q = query.trim().toLowerCase();
     const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
-
     return SCHOOL_WIDE_EVENTS.filter((ev) => {
       if (activeCategory !== 'All' && ev.category !== activeCategory) return false;
       if (q) {
         const hay = `${ev.title} ${ev.description || ''} ${ev.location || ''} ${ev.category}`.toLowerCase();
         return hay.includes(q);
       }
-      // Show events overlapping the currently viewed month
-      const monthStart = `${monthPrefix}-01`;
-      const monthEnd = `${monthPrefix}-31`;
-      return ev.endDate >= monthStart && ev.startDate <= monthEnd;
+      return ev.endDate >= `${monthPrefix}-01` && ev.startDate <= `${monthPrefix}-31`;
     });
   }, [activeCategory, query, viewYear, viewMonth]);
 
@@ -148,53 +122,45 @@ export function StudentEventsPage() {
 
   return (
     <StudentHubShell
-      eyebrow="School Wide Events Calendar"
-      title="What’s On at WSCW"
-      subtitle="Live schedule pulled directly from the official WSCW School Wide Events calendar. See what’s happening today, browse any month, or filter by category."
+      title="School Wide Events"
+      subtitle="Live schedule synced from the official WSCW School Wide Events calendar."
+      heroImage={WSC_MEDIA.sportsAwards}
       actions={
         <>
           <a
             href={SCHOOL_CALENDAR_META.subscribeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#D9AC26] hover:bg-[#EED06B] text-[#0B261A] px-4 py-2 text-xs font-semibold transition-colors"
+            className="rounded-full bg-[#F9FAF7] hover:bg-[#E6EDE8] text-[#0B261A] px-4 py-2 text-xs font-semibold transition-colors"
           >
             Add to Google Calendar
-            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <button
             type="button"
             onClick={() => setViewMode(viewMode === 'modern' ? 'google' : 'modern')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/12 hover:bg-white/20 text-[#F4F5F0] px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
+            className="rounded-full bg-[#F9FAF7]/15 hover:bg-[#F9FAF7]/25 backdrop-blur-md text-[#F4F5F0] px-4 py-2 text-xs font-medium transition-colors cursor-pointer"
           >
-            <CalendarIcon className="h-3.5 w-3.5" />
-            {viewMode === 'modern' ? 'Google Calendar Embed' : 'Modern Calendar View'}
+            {viewMode === 'modern' ? 'Google Embed' : 'Calendar View'}
           </button>
         </>
       }
     >
       <div className="space-y-6">
-        {/* Live "What's On Today" Top Banner */}
-        <section className="rounded-2xl bg-[#0B261A] text-[#F4F5F0] p-5 sm:p-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Calm What's On Today Strip */}
+        <section className="surface-card rounded-3xl p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-2 mb-1">
-                <span className="h-2 w-2 rounded-full bg-[#EED06B]" aria-hidden="true" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EED06B]">
-                  What&apos;s On Today
-                </span>
-              </div>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-[#F9FAF7]">
+              <p className="text-xs font-semibold text-[#0A6E3B]">What&apos;s on today</p>
+              <h2 className="font-display text-lg font-bold text-[#0B261A] mt-0.5">
                 {formatReadableDate(todayIso)}
               </h2>
             </div>
-
             <button
               type="button"
               onClick={jumpToToday}
-              className="self-start md:self-auto rounded-full bg-white/12 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-[#F4F5F0] transition-colors cursor-pointer"
+              className="self-start sm:self-auto rounded-full bg-[#E6EDE8] hover:bg-[#DCE7DF] px-4 py-1.5 text-xs font-semibold text-[#0B261A] transition-colors cursor-pointer"
             >
-              Jump to Today
+              Today
             </button>
           </div>
 
@@ -202,45 +168,25 @@ export function StudentEventsPage() {
             {todayEvents.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {todayEvents.map((ev) => (
-                  <div key={ev.id} className="rounded-xl bg-white/8 px-4 py-3">
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-semibold text-[#EED06B]">{ev.category}</span>
-                      <span className="text-[#D4E3D8]/80">
-                        {ev.allDay ? 'All day' : ev.startTime || ''}
-                      </span>
-                    </div>
-                    <p className="mt-1 font-display text-sm font-semibold text-[#F9FAF7]">
-                      {ev.title}
+                  <div key={ev.id} className="rounded-2xl bg-[#0B261A] text-[#F4F5F0] px-4 py-3.5">
+                    <p className="font-display text-sm font-semibold text-[#F9FAF7]">{ev.title}</p>
+                    <p className="mt-1 text-xs text-[#EED06B]">
+                      {ev.allDay ? 'All day' : ev.startTime || 'Scheduled'}
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-[#D4E3D8]/85">
-                No school-wide events are listed for today. Pick any date below or browse upcoming
-                events for this month.
+              <p className="text-sm text-[#4D5B53]">
+                Nothing scheduled on the school-wide calendar today. Choose any date below to browse upcoming events.
               </p>
             )}
           </div>
         </section>
 
         {viewMode === 'google' ? (
-          <section className="surface-card p-4 sm:p-6">
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <p className="text-sm font-semibold text-[#0B261A]">
-                Official WSCW Google Calendar Embed
-              </p>
-              <a
-                href={SCHOOL_CALENDAR_META.embedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A6E3B] hover:underline"
-              >
-                Open full screen
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-            <div className="rounded-xl overflow-hidden bg-[#F1F3EE]">
+          <section className="surface-card rounded-3xl p-5 sm:p-6">
+            <div className="rounded-2xl overflow-hidden bg-[#F1F3EE]">
               <iframe
                 src={SCHOOL_CALENDAR_META.embedUrl}
                 title="WSCW School Wide Events Google Calendar"
@@ -250,26 +196,23 @@ export function StudentEventsPage() {
           </section>
         ) : (
           <>
-            {/* Search & Category Filter Bar */}
+            {/* Quiet Filter & Search Bar */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                {EVENT_CATEGORIES.map((cat) => {
-                  const active = activeCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setActiveCategory(cat)}
-                      className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-[#0A6E3B] text-[#F9FAF7]'
-                          : 'bg-[#E6EDE8] text-[#4D5B53] hover:text-[#0B261A]'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
+                {EVENT_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      activeCategory === cat
+                        ? 'bg-[#0A6E3B] text-[#F9FAF7]'
+                        : 'bg-[#E6EDE8] text-[#4D5B53] hover:text-[#0B261A]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
               </div>
 
               <div className="relative w-full lg:w-72">
@@ -278,8 +221,8 @@ export function StudentEventsPage() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search all 2025–2026 events..."
-                  className="w-full rounded-full bg-[#F9FAF7] pl-9 pr-8 py-2 text-xs text-[#0B261A] placeholder:text-[#4D5B53]/70 shadow-[0_0_0_1px_rgba(11,38,26,0.08)] focus:outline-none focus:shadow-[0_0_0_2px_#0A6E3B]"
+                  placeholder="Search school events..."
+                  className="w-full rounded-full bg-[#F9FAF7] pl-9 pr-8 py-2 text-xs text-[#0B261A] placeholder:text-[#4D5B53]/70 shadow-[0_0_0_1px_rgba(11,38,26,0.07)] focus:outline-none focus:shadow-[0_0_0_2px_#0A6E3B]"
                 />
                 {query && (
                   <button
@@ -294,10 +237,9 @@ export function StudentEventsPage() {
               </div>
             </div>
 
-            {/* Interactive Month Grid + Selected Day + Month Agenda */}
+            {/* Month Grid + Month Schedule */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Interactive Month Calendar */}
-              <div className="lg:col-span-7 surface-card p-5 sm:p-6">
+              <div className="lg:col-span-7 surface-card rounded-3xl p-5 sm:p-7">
                 <div className="flex items-center justify-between gap-4 mb-5">
                   <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B261A]">
                     {monthLabel}
@@ -313,13 +255,6 @@ export function StudentEventsPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={jumpToToday}
-                      className="rounded-full bg-[#E6EDE8] hover:bg-[#DCE7DF] px-3 py-1.5 text-xs font-semibold text-[#0B261A] transition-colors cursor-pointer"
-                    >
-                      Today
-                    </button>
-                    <button
-                      type="button"
                       onClick={() => shiftMonth(1)}
                       aria-label="Next month"
                       className="h-8 w-8 rounded-full bg-[#E6EDE8] hover:bg-[#DCE7DF] text-[#0B261A] inline-flex items-center justify-center transition-colors cursor-pointer"
@@ -329,20 +264,15 @@ export function StudentEventsPage() {
                   </div>
                 </div>
 
-                {/* Weekday Header */}
                 <div className="grid grid-cols-7 gap-1 text-center mb-2">
                   {WEEKDAYS.map((wd) => (
-                    <div
-                      key={wd}
-                      className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4D5B53] py-1"
-                    >
+                    <div key={wd} className="text-[11px] font-medium text-[#4D5B53] py-1">
                       {wd}
                     </div>
                   ))}
                 </div>
 
-                {/* Day Cells */}
-                <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+                <div className="grid grid-cols-7 gap-1.5">
                   {monthCells.map((cell) => {
                     const dayEvs = eventsByDateMap.get(cell.iso) || [];
                     const isToday = cell.iso === todayIso;
@@ -352,111 +282,71 @@ export function StudentEventsPage() {
                         key={cell.iso}
                         type="button"
                         onClick={() => selectDay(cell.iso)}
-                        className={`min-h-[54px] sm:min-h-[68px] rounded-xl p-1.5 sm:p-2 flex flex-col items-start justify-between text-left transition-colors cursor-pointer ${
+                        className={`min-h-[52px] sm:min-h-[62px] rounded-xl p-2 flex flex-col items-start justify-between text-left transition-colors cursor-pointer ${
                           isSelected
                             ? 'bg-[#0A6E3B] text-[#F9FAF7]'
                             : isToday
                               ? 'bg-[#EFE9C8] text-[#0B261A]'
                               : cell.inMonth
-                                ? 'bg-[#F1F3EE] hover:bg-[#E6EDE8] text-[#0B261A]'
-                                : 'bg-transparent text-[#4D5B53]/45 hover:bg-[#F1F3EE]/60'
+                                ? dayEvs.length > 0
+                                  ? 'bg-[#E6EDE8] hover:bg-[#DCE7DF] text-[#0B261A]'
+                                  : 'bg-[#F1F3EE] hover:bg-[#E6EDE8] text-[#0B261A]'
+                                : 'bg-transparent text-[#4D5B53]/40'
                         }`}
                       >
                         <span className="text-xs font-semibold leading-none">{cell.day}</span>
                         {dayEvs.length > 0 && (
-                          <div className="w-full flex flex-wrap items-center gap-1 mt-1">
-                            {dayEvs.slice(0, 3).map((ev) => (
-                              <span
-                                key={ev.id}
-                                className={`h-1.5 w-1.5 rounded-full ${
-                                  isSelected ? 'bg-[#EED06B]' : CATEGORY_COLORS[ev.category].dot
-                                }`}
-                              />
-                            ))}
-                            {dayEvs.length > 3 && (
-                              <span
-                                className={`text-[9px] font-bold ${
-                                  isSelected ? 'text-[#EED06B]' : 'text-[#0A6E3B]'
-                                }`}
-                              >
-                                +{dayEvs.length - 3}
-                              </span>
-                            )}
-                          </div>
+                          <span
+                            className={`text-[10px] font-semibold leading-none ${
+                              isSelected ? 'text-[#EED06B]' : 'text-[#0A6E3B]'
+                            }`}
+                          >
+                            {dayEvs.length}
+                          </span>
                         )}
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Selected Day Inspector */}
-                <div className="mt-5 rounded-xl bg-[#F1F3EE] p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A6E3B]">
-                    Selected Date
-                  </p>
-                  <h3 className="font-display text-base font-bold text-[#0B261A] mt-0.5">
+                {/* Selected Day Details */}
+                <div className="mt-6 rounded-2xl bg-[#F1F3EE] p-4 sm:p-5">
+                  <h3 className="font-display text-sm font-bold text-[#0B261A]">
                     {formatReadableDate(selectedDate)}
                   </h3>
                   {selectedDayEvents.length > 0 ? (
                     <ul className="mt-3 space-y-2">
                       {selectedDayEvents.map((ev) => (
-                        <li
-                          key={ev.id}
-                          className="rounded-xl bg-[#F9FAF7] p-3 shadow-[0_0_0_1px_rgba(11,38,26,0.05)]"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span
-                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${CATEGORY_COLORS[ev.category].pill}`}
-                            >
-                              {ev.category}
-                            </span>
-                            <span className="inline-flex items-center gap-1 text-[11px] text-[#4D5B53]">
-                              <Clock className="h-3 w-3" />
-                              {ev.allDay
-                                ? ev.startDate !== ev.endDate
-                                  ? `${ev.startDate} to ${ev.endDate}`
-                                  : 'All day'
-                                : ev.startTime || 'Scheduled'}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-sm font-semibold text-[#0B261A]">{ev.title}</p>
+                        <li key={ev.id} className="rounded-xl bg-[#F9FAF7] p-3.5">
+                          <p className="text-sm font-semibold text-[#0B261A]">{ev.title}</p>
+                          <p className="mt-0.5 text-xs text-[#4D5B53]">
+                            {ev.category},{' '}
+                            {ev.allDay
+                              ? ev.startDate !== ev.endDate
+                                ? `${ev.startDate} to ${ev.endDate}`
+                                : 'All day'
+                              : ev.startTime || 'Scheduled'}
+                          </p>
                           {ev.location && (
-                            <p className="mt-1 inline-flex items-center gap-1 text-xs text-[#4D5B53]">
-                              <MapPin className="h-3 w-3 shrink-0" />
-                              {ev.location}
-                            </p>
-                          )}
-                          {ev.description && (
-                            <p className="mt-1 text-xs text-[#4D5B53] whitespace-pre-line">
-                              {ev.description}
-                            </p>
+                            <p className="mt-0.5 text-xs text-[#4D5B53]">{ev.location}</p>
                           )}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-2 text-xs text-[#4D5B53]">
-                      No school-wide events scheduled on this date.
-                    </p>
+                    <p className="mt-1.5 text-xs text-[#4D5B53]">No events on this date.</p>
                   )}
                 </div>
               </div>
 
-              {/* Right Column: Month Agenda / Search Results */}
-              <div className="lg:col-span-5 surface-card p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A6E3B]">
-                      {query ? 'Search Results' : `${monthLabel} Schedule`}
-                    </p>
-                    <h2 className="font-display text-lg font-bold text-[#0B261A]">
-                      {filteredAgenda.length} {filteredAgenda.length === 1 ? 'event' : 'events'}
-                    </h2>
-                  </div>
-                </div>
+              {/* Month Agenda List */}
+              <div className="lg:col-span-5 surface-card rounded-3xl p-5 sm:p-7">
+                <h2 className="font-display text-lg font-bold text-[#0B261A] mb-4">
+                  {query ? `Matches (${filteredAgenda.length})` : `${monthLabel}`}
+                </h2>
 
                 {filteredAgenda.length > 0 ? (
-                  <div className="space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
+                  <div className="space-y-2.5 max-h-[580px] overflow-y-auto pr-1">
                     {filteredAgenda.map((ev) => {
                       const { month, day, weekday } = formatShortDate(ev.startDate);
                       const isActive = ev.startDate <= selectedDate && ev.endDate >= selectedDate;
@@ -465,13 +355,11 @@ export function StudentEventsPage() {
                           key={ev.id}
                           type="button"
                           onClick={() => selectDay(ev.startDate)}
-                          className={`w-full text-left flex items-start gap-3 rounded-xl p-3 transition-colors cursor-pointer ${
-                            isActive
-                              ? 'bg-[#E6EDE8] shadow-[0_0_0_1px_rgba(10,110,59,0.28)]'
-                              : 'bg-[#F1F3EE] hover:bg-[#E6EDE8]'
+                          className={`w-full text-left flex items-center gap-3.5 rounded-2xl p-3.5 transition-colors cursor-pointer ${
+                            isActive ? 'bg-[#E6EDE8]' : 'bg-[#F1F3EE] hover:bg-[#E6EDE8]'
                           }`}
                         >
-                          <div className="w-12 shrink-0 rounded-lg bg-[#F9FAF7] text-center py-1.5 shadow-[0_0_0_1px_rgba(11,38,26,0.06)]">
+                          <div className="w-11 shrink-0 rounded-xl bg-[#F9FAF7] text-center py-1.5">
                             <span className="block text-[9px] font-bold uppercase text-[#0A6E3B] leading-none">
                               {month}
                             </span>
@@ -483,33 +371,16 @@ export function StudentEventsPage() {
                             <p className="text-sm font-semibold text-[#0B261A] leading-snug">
                               {ev.title}
                             </p>
-                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#4D5B53]">
-                              <span>
-                                {weekday}{' '}
-                                {ev.allDay
-                                  ? ev.startDate !== ev.endDate
-                                    ? `until ${ev.endDate.slice(5)}`
-                                    : 'All day'
-                                  : ev.startTime || ''}
-                              </span>
-                              <span
-                                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${CATEGORY_COLORS[ev.category].pill}`}
-                              >
-                                {ev.category}
-                              </span>
-                            </div>
+                            <p className="mt-0.5 text-xs text-[#4D5B53]">
+                              {weekday}, {ev.allDay ? 'All day' : ev.startTime || 'Scheduled'}
+                            </p>
                           </div>
                         </button>
                       );
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-xl bg-[#F1F3EE] p-6 text-center">
-                    <p className="text-sm font-semibold text-[#0B261A]">No events found</p>
-                    <p className="mt-1 text-xs text-[#4D5B53]">
-                      Try another month, clear your search, or switch category to All.
-                    </p>
-                  </div>
+                  <p className="text-sm text-[#4D5B53]">No events found for this filter.</p>
                 )}
               </div>
             </div>
