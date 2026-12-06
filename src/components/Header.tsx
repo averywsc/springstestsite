@@ -175,11 +175,22 @@ export function Header({ onOpenSearch }: HeaderProps) {
               <span className="hidden xl:inline">Search</span>
             </button>
 
+            <Link
+              to="/students"
+              className={`hidden sm:inline-flex items-center rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-700 ease-out ${
+                isTransparent
+                  ? 'bg-white/14 hover:bg-white/24 backdrop-blur-md text-[#E3ECE6]'
+                  : 'bg-[#E6EDE8] hover:bg-[#DCE7DF] text-[#0B261A]'
+              }`}
+            >
+              Student Hub
+            </Link>
+
             <a
               href={EXTERNAL_SERVICES.parentStudentPortal}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden sm:inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-700 ease-out ${
+              className={`hidden md:inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-medium transition-colors duration-700 ease-out ${
                 isTransparent
                   ? 'text-[#E3ECE6] hover:text-[#F9FAF7]'
                   : 'text-[#4D5B53] hover:text-[#141D18]'
@@ -378,26 +389,26 @@ export function Header({ onOpenSearch }: HeaderProps) {
 
                 <div className="pt-4 space-y-2.5">
                   <Link
-                    to="/enrolment"
+                    to="/students"
                     className="block text-center py-3 px-4 rounded-full bg-[#0A6E3B] text-[#F9FAF7] text-xs font-semibold"
                   >
-                    Enrol at Springs
+                    Open Student Hub
                   </Link>
                   <div className="grid grid-cols-2 gap-2.5">
+                    <Link
+                      to="/enrolment"
+                      className="text-center py-2.5 px-4 rounded-full bg-[#0B261A] text-[#F4F5F0] text-xs font-semibold"
+                    >
+                      Enrol at Springs
+                    </Link>
                     <a
                       href={EXTERNAL_SERVICES.parentStudentPortal}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-center py-2.5 px-4 rounded-full bg-[#0B261A] text-[#F4F5F0] text-xs font-semibold"
+                      className="text-center py-2.5 px-4 rounded-full bg-[#E6EDE8] text-[#0B261A] text-xs font-semibold"
                     >
                       School Portal
                     </a>
-                    <Link
-                      to="/"
-                      className="text-center py-2.5 px-4 rounded-full bg-[#E6EDE8] text-[#0B261A] text-xs font-semibold"
-                    >
-                      Choose Path
-                    </Link>
                   </div>
                 </div>
               </div>

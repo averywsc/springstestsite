@@ -12,6 +12,7 @@ export const WSC_MEDIA = {
   logoWscStacked: assetUrl('assets/logo-wsc-gateway.png'),
   logoWaiorea: assetUrl('assets/logo-waiorea-gateway.png'),
   gatewayHongiBg: assetUrl('assets/gateway-hongi.jpg'),
+  studentHeroBanner: assetUrl('assets/student-hero-banner.jpg'),
   gatewayHome: 'https://westernsprings.school.nz/wp-content/uploads/2017/11/home.jpg',
   favicon: 'https://westernsprings.school.nz/wp-content/uploads/2022/03/cropped-wsc-192x192.png',
 

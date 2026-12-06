@@ -413,7 +413,7 @@ export function HomePage() {
                     <Calendar className="h-4 w-4 text-[#0A6E3B]" />
                     <h2 className="font-display text-xl font-bold text-[#0B261A]">Upcoming Dates</h2>
                   </div>
-                  <Link to="/events" className="text-xs font-semibold text-[#0A6E3B] hover:underline">
+                  <Link to="/students/events" className="text-xs font-semibold text-[#0A6E3B] hover:underline">
                     Full Calendar
                   </Link>
                 </div>
@@ -422,7 +422,7 @@ export function HomePage() {
                   {UPCOMING_EVENTS.map((ev) => (
                     <Link
                       key={ev.title}
-                      to="/events"
+                      to="/students/events"
                       className="group flex items-center gap-3.5 rounded-xl bg-[#F1F3EE] hover:bg-[#EFE9C8]/75 p-3.5 transition-colors"
                     >
                       <div className="w-12 shrink-0 rounded-lg bg-[#F9FAF7] text-center py-2 shadow-[0_0_0_1px_rgba(11,38,26,0.06)]">
@@ -448,6 +448,13 @@ export function HomePage() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-2.5">
+                <Link
+                  to="/students"
+                  className="col-span-2 inline-flex items-center justify-between rounded-xl bg-[#0A6E3B] hover:bg-[#0D8547] px-4 py-3 text-xs font-semibold text-[#F9FAF7] transition-colors"
+                >
+                  <span>Student Hub (Daily Apps, NCEA &amp; What&apos;s On)</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#EED06B]" />
+                </Link>
                 <a
                   href={EXTERNAL_SERVICES.parentStudentPortal}
                   target="_blank"

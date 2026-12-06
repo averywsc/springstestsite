@@ -227,9 +227,10 @@ export const PRIMARY_NAVIGATION: PrimaryNavSection[] = [
       {
         heading: 'NCEA Guides & Careers',
         items: [
+          { label: 'WSCW NCEA & NZQA Guide', to: '/students/ncea', description: 'NCEA Explorer, Toolbox & NZQA portals', badge: 'New' },
+          { label: 'Lit/Num (CAA) Exam Info', to: '/students/litnum-exams', description: 'Past papers, CAA login & workshops' },
           { label: 'Guide to NCEA for Whānau', href: EXTERNAL_SERVICES.nceaGuideWhanau, external: true, badge: 'Slides' },
           { label: 'NCEA Assessment Handbook', href: EXTERNAL_SERVICES.nceaHandbookDoc, external: true, badge: 'Doc' },
-          { label: 'Year 10 Literacy & Numeracy', href: EXTERNAL_SERVICES.year10LitNumSlides, external: true, badge: 'Slides' },
           { label: 'WSC Careers Hub', href: EXTERNAL_SERVICES.careersHub, external: true, badge: 'External' },
           { label: 'Gateway & Pathways', to: '/student-life/student-support#career' },
         ],
@@ -243,6 +244,7 @@ export const PRIMARY_NAVIGATION: PrimaryNavSection[] = [
       {
         heading: 'Daily Campus Life',
         items: [
+          { label: 'Student Hub', to: '/students', description: 'Workspace apps, daily notices, events & contacts', badge: 'Hub' },
           { label: 'Key Information for Whānau', to: '/student-life/whanau-information', description: 'Essential guide for families' },
           { label: 'Life at Springs', to: '/student-life/life-at-springs', description: 'Dress code, food centre, stationery & culture' },
           { label: 'Finding Your Way Around', to: '/student-life/campus-maps', description: '2026 site map & building floor plans' },
@@ -272,7 +274,8 @@ export const PRIMARY_NAVIGATION: PrimaryNavSection[] = [
         heading: 'Publications & Updates',
         items: [
           { label: 'College News', to: '/news', description: 'Latest stories, achievements & updates' },
-          { label: 'Events & Calendar', to: '/events', description: 'Upcoming school dates & iCal feed' },
+          { label: 'School-Wide Events', to: '/students/events', description: 'What’s On Today & live interactive calendar' },
+          { label: 'Events & Calendar Archive', to: '/events', description: 'School dates & iCal feed' },
           { label: 'Newsletter Issues', to: '/news/newsletter-issues', description: 'Current & archived issues' },
           { label: 'Newsletters Archive', to: '/news/newsletters' },
           { label: 'Daily Notices', to: '/news/daily-notices', description: 'Live student & whānau daily notices' },

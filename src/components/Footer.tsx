@@ -71,6 +71,9 @@ export function Footer() {
             <div>
               <h3 className="text-xs font-semibold text-[#F5DC8E] mb-4">Student Life</h3>
               <ul className="space-y-2.5 text-white/75">
+                <li><Link to="/students" className="hover:text-white transition-colors font-medium text-[#F5DC8E]">Student Hub</Link></li>
+                <li><Link to="/students/ncea" className="hover:text-white transition-colors">NCEA &amp; NZQA Guide</Link></li>
+                <li><Link to="/students/events" className="hover:text-white transition-colors">School-Wide Events</Link></li>
                 <li><Link to="/student-life/whanau-information" className="hover:text-white transition-colors">Whānau Information</Link></li>
                 <li><Link to="/student-life/life-at-springs" className="hover:text-white transition-colors">Life at Springs</Link></li>
                 <li><Link to="/student-life/campus-maps" className="hover:text-white transition-colors">Campus Maps</Link></li>

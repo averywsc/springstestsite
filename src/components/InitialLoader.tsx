@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { WSC_MEDIA } from '../config/media';
 import { HERO_VIDEO_CONFIG } from '../config/heroVideo';
@@ -41,10 +42,16 @@ function preloadImage(src: string): Promise<void> {
  * before revealing the page so logos and photography appear cleanly at once.
  */
 export function InitialLoader() {
-  const [visible, setVisible] = useState(true);
+  const { pathname } = useLocation();
+  const isStudentHub = pathname.startsWith('/students') || pathname === '/student-hub';
+  const [visible, setVisible] = useState(!isStudentHub);
   const [progress, setProgress] = useState(12);
 
   useEffect(() => {
+    if (isStudentHub) {
+      setVisible(false);
+      return;
+    }
     let cancelled = false;
     let loaded = 0;
     const total = CRITICAL_IMAGES.length;
@@ -81,7 +88,9 @@ export function InitialLoader() {
       cancelled = true;
       window.clearTimeout(safetyTimer);
     };
-  }, []);
+  }, [isStudentHub]);
+
+  if (isStudentHub) return null;
 
   return (
     <AnimatePresence>

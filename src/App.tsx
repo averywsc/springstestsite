@@ -23,6 +23,16 @@ const ArtsPage = lazy(() => import('./pages/ArtsPage').then((m) => ({ default: m
 const SportPage = lazy(() => import('./pages/SportPage').then((m) => ({ default: m.SportPage })));
 const EditorialContentPage = lazy(() => import('./pages/EditorialContentPage').then((m) => ({ default: m.EditorialContentPage })));
 
+// Rebuilt WSCW Student Hub & Subpages
+const StudentHomePage = lazy(() => import('./pages/students/StudentHomePage').then((m) => ({ default: m.StudentHomePage })));
+const StudentEventsPage = lazy(() => import('./pages/students/StudentEventsPage').then((m) => ({ default: m.StudentEventsPage })));
+const StudentNceaPage = lazy(() => import('./pages/students/StudentNceaPage').then((m) => ({ default: m.StudentNceaPage })));
+const StudentHelpfulLinksPage = lazy(() => import('./pages/students/StudentHelpfulLinksPage').then((m) => ({ default: m.StudentHelpfulLinksPage })));
+const StudentContactsPage = lazy(() => import('./pages/students/StudentContactsPage').then((m) => ({ default: m.StudentContactsPage })));
+const StudentLibraryPage = lazy(() => import('./pages/students/StudentLibraryPage').then((m) => ({ default: m.StudentLibraryPage })));
+const StudentLitNumPage = lazy(() => import('./pages/students/StudentLitNumPage').then((m) => ({ default: m.StudentLitNumPage })));
+const StudentTeReoPage = lazy(() => import('./pages/students/StudentTeReoPage').then((m) => ({ default: m.StudentTeReoPage })));
+
 function PageLoader() {
   return (
     <div className="mx-auto max-w-[1360px] px-8 py-24 text-center">
@@ -69,6 +79,17 @@ export default function App() {
           {/* Iconic Full-Screen Hongi Starting Gateway at Root `/` */}
           <Route path="/" element={<GatewayPage />} />
           <Route path="/gateway" element={<Navigate to="/" replace />} />
+
+          {/* Standalone Calm New-Tab WSCW Student Hub & Subpages (No Main Site Navbar) */}
+          <Route path="/students" element={<StudentHomePage />} />
+          <Route path="/students/events" element={<StudentEventsPage />} />
+          <Route path="/students/ncea" element={<StudentNceaPage />} />
+          <Route path="/students/helpful-links" element={<StudentHelpfulLinksPage />} />
+          <Route path="/students/key-contacts" element={<StudentContactsPage />} />
+          <Route path="/students/library" element={<StudentLibraryPage />} />
+          <Route path="/students/litnum-exams" element={<StudentLitNumPage />} />
+          <Route path="/students/te-reo-maori" element={<StudentTeReoPage />} />
+          <Route path="/student-hub" element={<Navigate to="/students" replace />} />
 
           <Route element={<Layout />}>
             {/* Main Western Springs College Homepage */}
