@@ -118,7 +118,7 @@ export function StudentHomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [editingGreeting, setEditingGreeting] = useState(false);
   const [greetingDraft, setGreetingDraft] = useState(prefs.greetingWord);
-  const [editingName, setEditingName] = useState(() => !prefs.studentName.trim());
+  const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(prefs.studentName);
   const [clockText, setClockText] = useState(() =>
     prefs.clockMode === 'off' ? '' : formatLiveClock(prefs.clockMode)
@@ -203,7 +203,7 @@ export function StudentHomePage() {
   const commitName = () => {
     const trimmed = nameDraft.trim();
     updatePrefs({ studentName: trimmed });
-    if (trimmed) setEditingName(false);
+    setEditingName(false);
   };
 
   const handleSearch = (e: FormEvent) => {
@@ -614,7 +614,7 @@ export function StudentHomePage() {
 
             {/* Inline Personalised Greeting: Double-click either "Kia ora" or your name anytime to edit */}
             <h1
-              className={`font-display font-semibold tracking-[-0.03em] text-[#F9FAF7] drop-shadow-[0_3px_18px_rgba(0,0,0,0.4)] flex flex-wrap items-baseline gap-x-2 ${sizeConfig.heading}`}
+              className={`font-display font-semibold tracking-[-0.03em] leading-[1.2] text-[#F9FAF7] drop-shadow-[0_3px_18px_rgba(0,0,0,0.4)] flex flex-wrap items-baseline gap-x-2 ${dockFlexJustify} ${sizeConfig.heading}`}
             >
               {editingGreeting ? (
                 <form
@@ -624,26 +624,31 @@ export function StudentHomePage() {
                   }}
                   className="inline-flex items-baseline"
                 >
-                  <input
-                    ref={greetingInputRef}
-                    type="text"
-                    value={greetingDraft}
-                    maxLength={28}
-                    onChange={(e) => setGreetingDraft(e.target.value)}
-                    onBlur={commitGreeting}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Escape') {
-                        setGreetingDraft(prefs.greetingWord);
-                        setEditingGreeting(false);
-                      }
-                    }}
-                    placeholder="Kia ora"
-                    aria-label="Edit greeting"
-                    style={{
-                      width: `${Math.max(7, (greetingDraft || 'Kia ora').length + 1)}ch`,
-                    }}
-                    className="bg-transparent text-[#F9FAF7] placeholder:text-white/50 focus:outline-none max-w-[260px] sm:max-w-[340px]"
-                  />
+                  <span className="inline-grid items-baseline">
+                    <span
+                      aria-hidden="true"
+                      className="invisible whitespace-pre col-start-1 row-start-1 py-1 px-0.5 leading-[1.2]"
+                    >
+                      {greetingDraft || 'Kia ora'}
+                    </span>
+                    <input
+                      ref={greetingInputRef}
+                      type="text"
+                      value={greetingDraft}
+                      maxLength={28}
+                      onChange={(e) => setGreetingDraft(e.target.value)}
+                      onBlur={commitGreeting}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setGreetingDraft(prefs.greetingWord);
+                          setEditingGreeting(false);
+                        }
+                      }}
+                      placeholder="Kia ora"
+                      aria-label="Edit greeting"
+                      className="col-start-1 row-start-1 w-full bg-transparent text-[#F9FAF7] placeholder:text-white/50 focus:outline-none py-1 px-0.5 leading-[1.2]"
+                    />
+                  </span>
                   <span>,</span>
                 </form>
               ) : (
@@ -657,7 +662,7 @@ export function StudentHomePage() {
                     }, 20);
                   }}
                   title="Double-click to edit greeting"
-                  className="select-none cursor-text hover:opacity-90 transition-opacity"
+                  className="select-none cursor-text hover:opacity-90 transition-opacity py-1 leading-[1.2]"
                 >
                   {prefs.greetingWord || 'Kia ora'},
                 </span>
@@ -671,26 +676,31 @@ export function StudentHomePage() {
                   }}
                   className="inline-flex items-baseline"
                 >
-                  <input
-                    ref={nameInputRef}
-                    type="text"
-                    value={nameDraft}
-                    maxLength={28}
-                    onChange={(e) => setNameDraft(e.target.value)}
-                    onBlur={commitName}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Escape' && prefs.studentName.trim()) {
-                        setNameDraft(prefs.studentName);
-                        setEditingName(false);
-                      }
-                    }}
-                    placeholder="your name"
-                    aria-label="Enter your name"
-                    style={{
-                      width: `${Math.max(10, (nameDraft || 'your name').length + 1)}ch`,
-                    }}
-                    className="bg-transparent text-[#F9FAF7] placeholder:text-white/50 focus:outline-none min-w-[10ch] max-w-[260px] sm:max-w-[360px]"
-                  />
+                  <span className="inline-grid items-baseline">
+                    <span
+                      aria-hidden="true"
+                      className="invisible whitespace-pre col-start-1 row-start-1 py-1 px-0.5 leading-[1.2]"
+                    >
+                      {nameDraft || 'your name'}
+                    </span>
+                    <input
+                      ref={nameInputRef}
+                      type="text"
+                      value={nameDraft}
+                      maxLength={28}
+                      onChange={(e) => setNameDraft(e.target.value)}
+                      onBlur={commitName}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setNameDraft(prefs.studentName);
+                          setEditingName(false);
+                        }
+                      }}
+                      placeholder="your name"
+                      aria-label="Enter your name"
+                      className="col-start-1 row-start-1 w-full bg-transparent text-[#F9FAF7] placeholder:text-white/50 focus:outline-none py-1 px-0.5 leading-[1.2]"
+                    />
+                  </span>
                 </form>
               ) : prefs.studentName.trim() ? (
                 <span
@@ -703,7 +713,7 @@ export function StudentHomePage() {
                     }, 20);
                   }}
                   title="Double-click to change your name"
-                  className="select-none cursor-text hover:opacity-90 transition-opacity"
+                  className="select-none cursor-text hover:opacity-90 transition-opacity py-1 leading-[1.2]"
                 >
                   {prefs.studentName}
                 </span>
@@ -716,7 +726,7 @@ export function StudentHomePage() {
                     setTimeout(() => nameInputRef.current?.focus(), 20);
                   }}
                   title="Click to enter your name"
-                  className="text-white/50 hover:text-white/80 transition-colors cursor-text px-1"
+                  className="text-white/55 hover:text-white/85 transition-colors cursor-text py-1 px-0.5 leading-[1.2]"
                 >
                   your name
                 </button>
